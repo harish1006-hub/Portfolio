@@ -1,0 +1,245 @@
+@import 'tailwindcss' source('../ui');
+
+@theme {
+  --color-mask: #040706;
+  --color-chassis: #0a100e;
+  --color-phosphor: #00ff9d;
+  --color-copper: #f7a93b;
+  --color-trip: #ff5a5a;
+  --color-ink: #f3f4f6;
+  --color-soft: #c9d1d0;
+  --color-muted: #9ca8a5;
+  --color-line: rgb(255 255 255 / 0.12);
+
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-mask);
+    color-scheme: dark;
+    scrollbar-color: #24332d var(--color-mask);
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-phosphor);
+    color: var(--color-mask);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-phosphor);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  [tabindex='-1']:focus-visible {
+    outline: none;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* One beat of the flight. Copy sits to one side and a scrim fades the world out behind it. */
+  .beat {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding: 6rem 1.25rem 3rem;
+  }
+  .beat::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .beat > * {
+    width: 100%;
+  }
+  /* Phones: the model holds the top of the screen and the copy rises underneath it. */
+  @media (width < 64rem) {
+    .beat {
+      align-items: flex-end;
+      padding-top: 54svh;
+      padding-bottom: 2.5rem;
+    }
+    .beat::before {
+      background: linear-gradient(transparent 22svh, rgb(4 7 6 / 0.86) 54svh, rgb(4 7 6 / 0.94));
+      mask-image: linear-gradient(#000 calc(100% - 8rem), transparent);
+    }
+  }
+  @media (width >= 64rem) {
+    .beat {
+      padding-inline: clamp(3rem, 6vw, 7rem);
+    }
+    .beat > * {
+      max-width: 33rem;
+    }
+    .beat::before {
+      background: linear-gradient(90deg, rgb(4 7 6 / 0.9), rgb(4 7 6 / 0.72) 28%, transparent 56%);
+      mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+    }
+    .beat-r {
+      justify-content: flex-end;
+    }
+    .beat-r::before {
+      transform: scaleX(-1);
+    }
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+    font-size: clamp(2.25rem, min(5vw, 8.2svh), 4.75rem);
+    text-wrap: balance;
+  }
+  .panel {
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
+    background: rgb(6 11 9 / 0.86);
+    backdrop-filter: blur(14px);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.875rem;
+    padding: 0.625rem 1.125rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-ink);
+    border: 1px solid rgb(255 255 255 / 0.26);
+    border-radius: 3px;
+    background: rgb(4 7 6 / 0.6);
+    transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+  }
+  @media (width < 22.5rem) {
+    .btn {
+      padding-inline: 0.75rem;
+      font-size: 0.75rem;
+    }
+  }
+  .btn:hover {
+    border-color: var(--color-phosphor);
+    color: var(--color-phosphor);
+  }
+  .btn-primary {
+    background: var(--color-phosphor);
+    border-color: var(--color-phosphor);
+    color: var(--color-mask);
+  }
+  .btn-primary:hover {
+    background: #8dffd2;
+    border-color: #8dffd2;
+    color: var(--color-mask);
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.35);
+    text-underline-offset: 4px;
+  }
+  .link:hover {
+    text-decoration-color: var(--color-phosphor);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.625rem 0.875rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    background: rgb(4 7 6 / 0.85);
+    border: 1px solid rgb(255 255 255 / 0.24);
+    border-radius: 3px;
+    transition: border-color 0.18s;
+  }
+  .field:hover {
+    border-color: rgb(255 255 255 / 0.4);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-phosphor);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--color-trip);
+  }
+}
+
+.pot {
+  --track: var(--color-phosphor);
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.pot:active {
+  cursor: grabbing;
+}
+.pot::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--track) var(--fill), rgb(255 255 255 / 0.22) var(--fill));
+}
+.pot::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--track) var(--fill), rgb(255 255 255 / 0.22) var(--fill));
+}
+.pot::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 26px;
+  margin-top: -11px;
+  border-radius: 2px;
+  border: 1px solid var(--color-mask);
+  background: linear-gradient(90deg, transparent 7px, var(--color-mask) 7px 9px, transparent 9px) var(--color-ink);
+}
+.pot::-moz-range-thumb {
+  width: 16px;
+  height: 26px;
+  border-radius: 2px;
+  border: 1px solid var(--color-mask);
+  background: linear-gradient(90deg, transparent 6px, var(--color-mask) 6px 8px, transparent 8px) var(--color-ink);
+}
+
+/* Shown when WebGL is unavailable: still a board, just a flat one. */
+.no-3d {
+  background:
+    radial-gradient(60rem 40rem at 70% 10%, rgb(0 255 157 / 0.1), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgb(247 169 59 / 0.28) 1px, transparent 1.6px) 0 0 / 34px 34px,
+    var(--color-mask);
+}
+
+.caret {
+  animation: caret 1.1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+  .btn,
+  .field {
+    transition: none;
+  }
+}
